@@ -24,22 +24,59 @@ The inserted elements update with changes to the original design
 Select the objects to modify then specify the distance or angle. Use set pivot to reposition the manipulator
 
 ## PROCEDURE:
-### STEP 1: 
- Identifying the given model.
+STEP 1: Identifying the Given Model & Creating Individual Parts
+Carefully inspect the input engineering drawings of all individual mechanical components—Base, Gear Linkage, Secondary Linkage, and Finger—noting all key dimensions, thicknesses, hole diameters, and slot clearances.
 
-### STEP 2: Importing the components.
-Firstly, we import all the necessary parts into the assembly project. Here, we use Finger, gear linkage, Secondary Linkage, Base. For, Importing the components into the project, we use the insert derive option in the Insert>Insert Derive.
+Open Autodesk Fusion 360 (Ctrl + N), create each individual part in a separate design file using Create Sketch, Extrude, Fillet, and Hole/Cut tools, and save all four part files into your project folder.
 
-### STEP 3: 
-We place the base model onto the X-Y plane.
+Start a New Design (Ctrl + N) for the main assembly and save it immediately (e.g., EX-No-6.2-Assembly) so external components can be inserted using a bottom-up assembly approach.
 
-### STEP 4: Aligning the components
-Then we align the imported, Gear linkage model, in its respective slot of the base.
-For aligning the component onto the base, we use the align option, available in Modify>Align.
-For aligning the component onto the base, we first select the “from” coordinates then we select the “To” coordinates in the given base model. At first, the model might not align properly, so, we use the flip option to bring the component to the desired position.
+STEP 2: Importing the Components into the Assembly Project
+Go to Insert > Insert Derive on the top toolbar (or open the Data Panel on the left, right-click each saved part, and choose Insert into Current Design).
 
-### STEP 5: 
-We follow the same steps for aligning the components onto their respective      slots on the base component.
+Import all required components into the assembly workspace one by one:
+
+Base
+
+Gear Linkage
+
+Secondary Linkage
+
+Finger
+
+Verify that each imported part appears clearly as a separate component in the Browser tree on the left.
+
+STEP 3: Placing and Grounding the Base Model on the X-Y Plane
+Position the Base component onto the X-Y plane at the origin so it acts as the fixed reference foundation for the entire assembly.
+
+Right-click the Base component in the Browser tree and select Ground (a pin icon appears next to it) so the base remains stationary while the remaining links are aligned onto it.
+
+STEP 4: Aligning the Gear Linkage onto the Base
+Select Modify > Align from the toolbar to position the imported Gear Linkage into its respective mounting slot on the Base.
+
+In the Align dialog box:
+
+First, select the From coordinates (center face, edge, or axis snap point) on the Gear Linkage.
+
+Next, select the corresponding To coordinates on the target slot of the Base model.
+
+If the Gear Linkage appears inverted or misaligned at first, click the Flip option in the Align dialog box to bring the component into the desired orientation, then click OK.
+
+Apply Assemble > Joint (such as a Revolute or Rigid joint) at the pivot hole if rotational motion or permanent locking is needed.
+
+STEP 5: Aligning the Remaining Components & Fine-Tuning Fit
+Repeat the same Modify > Align procedure (selecting From coordinates, To coordinates, and using Flip as needed) to assemble the Secondary Linkage and Finger components onto their respective slots and pivot points on the Base and Gear Linkage.
+
+Note — Fine Adjustment: If any component does not fit properly or slightly interferes inside its slot, select Modify > Move/Copy (M), adjust the pivot point if necessary, and translate or rotate the component cleanly into the slot.
+
+STEP 6: Converting the Assembled Model into an Orthographic View
+Save the completed assembly (Ctrl + S).
+
+Click the Workspace Switcher dropdown in the top-left corner and select Drawing > From Design.
+
+Keep Full Assembly selected, choose the drawing standard (ISO or ASME), confirm Units are set to mm, select the Sheet Size (A3 or A4), and click OK.
+
+Place the Base (Front) View on the sheet, then use Projected View to generate the Top View, Side View, and Isometric View to complete the orthographic projection.
 
 ### Note: 
 If the components do not fit properly into the slots, it can be moved into the slot using the Move option.
